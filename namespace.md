@@ -1,3 +1,11 @@
+In each example `namespace` refers to the 2nd value of the addon vararg, e.g:
+
+```lua
+local _, namespace = ...
+```
+
+***
+
 ### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_)
 
 Registers chat slash `command`(s) with a `callback` function.
