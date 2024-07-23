@@ -6,16 +6,18 @@ local _, namespace = ...
 
 ***
 
-### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_)
+### namespace:Defer(_callback_[, _..._])
 
-Registers chat slash `command`(s) with a `callback` function.
+Defers a function `callback` (with optional arguments) until after combat ends.  
+Callback can be the global name of a function.  
+Triggers immediately if player is not in combat.
 
-Usage:
-```lua
-namespace:RegisterSlash('/hello', '/hi', function(input)
-    print('Hi')
-end)
-```
+***
+
+### namespace:DeferMethod(_object_, _method_[, _..._])
+
+Defers a `method` on `object` (with optional arguments) until after combat ends.  
+Triggers immediately if player is not in combat.
 
 ***
 
@@ -138,6 +140,63 @@ namespace:BAG_UPDATE(1) -- triggers the above example
 
 ***
 
+### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_)
+
+Registers chat slash `command`(s) with a `callback` function.
+
+Usage:
+```lua
+namespace:RegisterSlash('/hello', '/hi', function(input)
+    print('Hi')
+end)
+```
+
+***
+
+### namespace:HookAddOn(_addonName_, _callback_)
+
+Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
+
+***
+
+### namespace:OnLogin()
+
+Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
+
+Usage:
+```lua
+function namespace:OnLogin()
+    -- player has logged in!
+end
+```
+
+***
+
+### namespace.L(_locale_)[`string`]
+
+Sets a localization `string` for the given `locale`.
+
+Usage:
+```lua
+local L = namespace.L('deDE')
+L['New string'] = 'Neue saite'
+```
+
+***
+
+### namespace.L[`string`]
+
+Reads a localized `string` for the active locale.  
+If a localized string for the active locale is not available the `string` will be read back.
+
+Usage:
+```lua
+print(namespace.L['New string']) --> "Neue saite" on german clients, "New string" on all others
+print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no localizations
+```
+
+***
+
 ### namespace:IsRetail()
 
 Checks if the current client is running the "retail" version.
@@ -230,69 +289,6 @@ Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`
 
 ***
 
-### namespace:CreateFrame(_..._)
-
-A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mixed in with `namespace.eventMixin`.
-
-***
-
-### namespace:CreateButton(...)
-
-A wrapper for `namespace:CreateFrame(...)`, but will handle key direction preferences of the client.  
-Use this specifically to create clickable buttons.
-
-***
-
-### namespace:CreateScrollList(_parent_)
-
-Creates and returns a scroll box with scroll bar and a data provider in a list representation.
-It gets automatically sized to fill the space of the parent.
-
-It provides the following methods, and is initialized whenever data is provided, so do that last.
-
-* `list:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
-* `list:SetElementType(kind)` - sets the element type or template (required)
-* `list:SetElementHeight(height)` - sets the element height (required)
-* `list:SetElementSpacing(spacing)` - sets the spacing between elements (optional)
-* `list:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
-* `list:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
-    * the callback signature is `(element)`
-* `list:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
-    * the callback signature is `(element, data)`
-* `list:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
-* `list:AddData(...)`
-* `list:AddDataByKeys(table)`
-* `list:RemoveData(...)`
-* `list:ResetData()`
-
-***
-
-### namespace:CreateScrollGrid(_parent_)
-
-Creates and returns a scroll box with scroll bar and a data provider in a grid representation.  
-It gets automatically sized to fill the space of the parent.
-
-It provides the following methods, and is initialized whenever data is provided, so do that last.
-
-* `grid:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
-* `grid:SetElementType(kind)` - sets the element type or template (required)
-* `grid:SetElementHeight(height)` - sets the element height (required)
-* `grid:SetElementWidth(width)` - sets the element width (required)
-* `grid:SetElementSize(width[, height])` - sets the element width and height, shorthand for the two above, height falls back to width if not provided
-* `grid:SetElementSpacing(horizontal[, vertical])` - sets the spacing between elements, vertical falls back to horizontal if not provided  (optional)
-* `grid:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
-* `grid:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
-    * the callback signature is `(element)`
-* `grid:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
-    * the callback signature is `(element, data)`
-* `grid:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
-* `grid:AddData(...)`
-* `grid:AddDataByKeys(table)`
-* `grid:RemoveData(...)`
-* `grid:ResetData()`
-
-***
-
 ### namespace:Print(_..._)
 
 Prints out a message in the chat frame, prefixed with the addon name in color.
@@ -314,118 +310,6 @@ Wrapper for `DevTools_Dump`.
 ### namespace:DumpUI(_object_)
 
 Similar to `namespace:Dump(object)`; a wrapper for the graphical version.
-
-***
-
-### namespace:Defer(_callback_[, _..._])
-
-Defers a function `callback` (with optional arguments) until after combat ends.  
-Callback can be the global name of a function.  
-Triggers immediately if player is not in combat.
-
-***
-
-### namespace:DeferMethod(_object_, _method_[, _..._])
-
-Defers a `method` on `object` (with optional arguments) until after combat ends.  
-Triggers immediately if player is not in combat.
-
-***
-
-### namespace.L(_locale_)[`string`]
-
-Sets a localization `string` for the given `locale`.
-
-Usage:
-```lua
-local L = namespace.L('deDE')
-L['New string'] = 'Neue saite'
-```
-
-***
-
-### namespace.L[`string`]
-
-Reads a localized `string` for the active locale.  
-If a localized string for the active locale is not available the `string` will be read back.
-
-Usage:
-```lua
-print(namespace.L['New string']) --> "Neue saite" on german clients, "New string" on all others
-print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no localizations
-```
-
-***
-
-### namespace:HookAddOn(_addonName_, _callback_)
-
-Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
-
-***
-
-### namespace:OnLogin()
-
-Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
-
-Usage:
-```lua
-function namespace:OnLogin()
-    -- player has logged in!
-end
-```
-
-***
-
-### namespace:LoadOptions(_savedvariables_, _defaults_)
-
-Loads a set of `savedvariables`, with `defaults` being set if they don't exist.
-
-Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
-
-***
-
-### namespace:LoadExtraOptions(_defaults_)
-
-Loads a set of extra savedvariables, with `defaults` being set if they don't exist.  
-Requires options to be loaded.
-
-Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
-
-***
-
-### namespace:GetOption(_key_)
-
-Returns the value for the given option `key`.
-
-***
-
-### namespace:GetOptionDefault(_key_)
-
-Returns the default value for the given option `key`.
-
-***
-
-### namespace:SetOption(_key_, _value_)
-
-Sets a new `value` to the given options `key`.
-
-***
-
-### namespace:AreOptionsLoaded()
-
-Checks to see if the savedvariables has been loaded in the game.
-
-***
-
-### namespace:RegisterOptionCallback(_key_, _callback_)
-
-Register a `callback` function with the option `key`.
-
-***
-
-### namespace:TriggerOptionCallbacks(_key_, _value_)
-
-Trigger all registered option callbacks for the given `key`, supplying the `value`.
 
 ***
 
@@ -508,3 +392,119 @@ This callback is triggered when the "Defaults" button is clicked.
 ### namespace:RegisterSettingsSlash(_..._)
 
 Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and will open the interface options for this addon.
+
+***
+
+### namespace:LoadOptions(_savedvariables_, _defaults_)
+
+Loads a set of `savedvariables`, with `defaults` being set if they don't exist.
+
+Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
+
+***
+
+### namespace:LoadExtraOptions(_defaults_)
+
+Loads a set of extra savedvariables, with `defaults` being set if they don't exist.  
+Requires options to be loaded.
+
+Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
+
+***
+
+### namespace:GetOption(_key_)
+
+Returns the value for the given option `key`.
+
+***
+
+### namespace:GetOptionDefault(_key_)
+
+Returns the default value for the given option `key`.
+
+***
+
+### namespace:SetOption(_key_, _value_)
+
+Sets a new `value` to the given options `key`.
+
+***
+
+### namespace:AreOptionsLoaded()
+
+Checks to see if the savedvariables has been loaded in the game.
+
+***
+
+### namespace:RegisterOptionCallback(_key_, _callback_)
+
+Register a `callback` function with the option `key`.
+
+***
+
+### namespace:TriggerOptionCallbacks(_key_, _value_)
+
+Trigger all registered option callbacks for the given `key`, supplying the `value`.
+
+***
+
+### namespace:CreateFrame(_..._)
+
+A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mixed in with `namespace.eventMixin`.
+
+***
+
+### namespace:CreateButton(...)
+
+A wrapper for `namespace:CreateFrame(...)`, but will handle key direction preferences of the client.  
+Use this specifically to create clickable buttons.
+
+***
+
+### namespace:CreateScrollList(_parent_)
+
+Creates and returns a scroll box with scroll bar and a data provider in a list representation.
+It gets automatically sized to fill the space of the parent.
+
+It provides the following methods, and is initialized whenever data is provided, so do that last.
+
+* `list:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
+* `list:SetElementType(kind)` - sets the element type or template (required)
+* `list:SetElementHeight(height)` - sets the element height (required)
+* `list:SetElementSpacing(spacing)` - sets the spacing between elements (optional)
+* `list:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
+* `list:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
+    * the callback signature is `(element)`
+* `list:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
+    * the callback signature is `(element, data)`
+* `list:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
+* `list:AddData(...)`
+* `list:AddDataByKeys(table)`
+* `list:RemoveData(...)`
+* `list:ResetData()`
+
+***
+
+### namespace:CreateScrollGrid(_parent_)
+
+Creates and returns a scroll box with scroll bar and a data provider in a grid representation.  
+It gets automatically sized to fill the space of the parent.
+
+It provides the following methods, and is initialized whenever data is provided, so do that last.
+
+* `grid:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
+* `grid:SetElementType(kind)` - sets the element type or template (required)
+* `grid:SetElementHeight(height)` - sets the element height (required)
+* `grid:SetElementWidth(width)` - sets the element width (required)
+* `grid:SetElementSize(width[, height])` - sets the element width and height, shorthand for the two above, height falls back to width if not provided
+* `grid:SetElementSpacing(horizontal[, vertical])` - sets the spacing between elements, vertical falls back to horizontal if not provided  (optional)
+* `grid:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
+* `grid:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
+    * the callback signature is `(element)`
+* `grid:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
+    * the callback signature is `(element, data)`
+* `grid:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
+* `grid:AddData(...)`
+* `grid:AddDataByKeys(table)`
+* `grid:RemoveData(...)`
+* `grid:ResetData()`
