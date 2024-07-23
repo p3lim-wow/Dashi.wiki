@@ -25,7 +25,13 @@ Triggers immediately if player is not in combat.
 
 A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://en.wikipedia.org/wiki/Mixin).
 
-These methods are also available as methods directly on `namespace`.
+These methods are also available as methods directly on `namespace`, e.g:
+
+```lua
+addon:RegisterEvent('BAG_UPDATE', function(self, ...)
+-- do something
+end)
+```
 
 ***
 
@@ -116,6 +122,19 @@ end
 
 ***
 
+### namespace:OnLogin()
+
+Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
+
+Usage:
+```lua
+function namespace:OnLogin()
+    -- player has logged in!
+end
+```
+
+***
+
 ### namespace:_event_
 
 Registers a  to an anonymous function.
@@ -156,19 +175,6 @@ end)
 ### namespace:HookAddOn(_addonName_, _callback_)
 
 Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
-
-***
-
-### namespace:OnLogin()
-
-Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
-
-Usage:
-```lua
-function namespace:OnLogin()
-    -- player has logged in!
-end
-```
 
 ***
 
