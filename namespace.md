@@ -295,6 +295,12 @@ Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`
 
 ***
 
+### namespace:IsAddOnEnabled(addonName)
+
+Checks whether the addon exists and is enabled.
+
+***
+
 ### namespace:Print(_..._)
 
 Prints out a message in the chat frame, prefixed with the addon name in color.
