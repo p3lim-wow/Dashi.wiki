@@ -221,6 +221,13 @@ Checks if the current client is running the "classic" version.
 
 ***
 
+### namespace:HasBuild(_buildNumber_[, _interfaceVersion_])
+
+Checks if the current client is running a build equal to or newer than the specified.  
+Optionally also check against the interface version.
+
+***
+
 ### namespace:ArgCheck(arg, argIndex, type[, type...])
 
 Checks if the argument `arg` at position `argIndex` is of type(s).
@@ -368,9 +375,9 @@ namespace:RegisterSettings('MyAddOnDB', {
         tooltip = 'Longer description of the menu in a tooltip',
         default = 'key1',
         options = {
-            key1 = 'First option',
-            key2 = 'Second option',
-            key3 = 'Third option',
+            {value = key1, label = 'First option'},
+            {value = key2, label = 'Second option'},
+            {value = key3, label = 'Third option'},
         },
         new = false,
     },
