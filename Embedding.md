@@ -1,4 +1,8 @@
-Here are some ways of including the framework in your addon.
+Here are some ways of including Dashi in your addon.
+
+### Warning
+
+Dashi will never be in a stable/consistent state. If you want to use it as-is, please hard-embed it (e.g. using Git subtree/submodule) or cherry-pick what you want. There is no guarantee that anything will stay or even work.
 
 ### Automatic
 
