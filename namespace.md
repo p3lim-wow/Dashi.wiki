@@ -28,7 +28,7 @@ A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://en
 These methods are also available as methods directly on `namespace`, e.g:
 
 ```lua
-addon:RegisterEvent('BAG_UPDATE', function(self, ...)
+namespace:RegisterEvent('BAG_UPDATE', function(self, ...)
     -- do something
 end)
 ```
@@ -448,7 +448,7 @@ Trigger all registered option callbacks for the given `key`, supplying the `valu
 
 ### namespace:RegisterMapSettings(_savedvariable_, _settings_)
 
-Registers a set of `settings` with the interface options panel.  
+Registers a set of `settings` to inject into the world map tracking menu.
 The values will be stored by the `settings`' objects' `key` in `savedvariables`.
 
 The `settings` object is identical to the one for [RegisterSetting](namespaceregistersettingssavedvariables-settings).  
