@@ -354,8 +354,7 @@ namespace:RegisterSettings('MyAddOnDB', {
         title = 'My Toggle',
         tooltip = 'Longer description of the toggle in a tooltip',
         default = false,
-        new = false,
-    }
+    },
     {
         key = 'mySlider',
         type = 'slider',
@@ -366,7 +365,6 @@ namespace:RegisterSettings('MyAddOnDB', {
         maxValue = 1.0,
         valueStep = 0.01,
         valueFormat = formatter, -- callback function or a string for string.format
-        new = true,
     },
     {
         key = 'myMenu',
@@ -379,15 +377,13 @@ namespace:RegisterSettings('MyAddOnDB', {
             {value = key2, label = 'Second option'},
             {value = key3, label = 'Third option'},
         },
-        new = false,
     },
     {
         key = 'myColor',
-        type = 'colorpicker',
+        type = 'color',
         title = 'My Color',
         tooltip = 'Longer description of the color in a tooltip',
         default = 'ff00ff', -- either "RRGGBB" or "AARRGGBB" format
-        new = false,
     }
 })
 ```
