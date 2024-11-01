@@ -265,13 +265,6 @@ Returns the `x` and `y` coordinates for the player in the given `mapID` (if they
 
 ***
 
-### namespace:tsize(_table_)
-
-Returns the number of entries in the `table`.  
-Works for associative tables as opposed to `#table`.
-
-***
-
 ### namespace:GetUnitAura(_unit_, _spellID_, _filter_)
 
 Returns the aura by `spellID` on the [`unit`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.
@@ -298,6 +291,19 @@ Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`
 ### namespace:IsAddOnEnabled(addonName)
 
 Checks whether the addon exists and is enabled.
+
+***
+
+### namespace:tsize(_table_)
+
+Returns the number of entries in the `table`.  
+Works for associative tables as opposed to `#table`.
+
+***
+
+### namespace:startswith(_str_, _contents_)
+
+Checks if the first string starts with the 2nd string.
 
 ***
 
@@ -410,141 +416,6 @@ Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and 
 ### namespace:GetOption(_key_)
 
 Returns the value for the given option `key`.
-
-***
-
-### namespace:SetOption(_key_, _value_)
-
-Sets a new `value` to the given options `key`.
-
-***
-
-### namespace:AreOptionsLoaded()
-
-Checks to see if the savedvariables has been loaded in the game.
-
-***
-
-### namespace:RegisterOptionCallback(_key_, _callback_)
-
-Register a `callback` function with the option `key`.
-
-***
-
-### namespace:TriggerOptionCallbacks(_key_, _value_)
-
-Trigger all registered option callbacks for the given `key`, supplying the `value`.
-
-***
-
-### namespace:RegisterSettings(_savedvariables_, _settings_)
-
-Registers a set of `settings` with the interface options panel.  
-The values will be stored by the `settings`' objects' `key` in `savedvariables`.
-
-Should be used with the options methods below.
-
-Usage:
-```lua
-namespace:RegisterSettings('MyAddOnDB', {
-    {
-        key = 'myToggle',
-        type = 'toggle',
-        title = 'My Toggle',
-        tooltip = 'Longer description of the toggle in a tooltip',
-        default = false,
-        new = false,
-    }
-    {
-        key = 'mySlider',
-        type = 'slider',
-        title = 'My Slider',
-        tooltip = 'Longer description of the slider in a tooltip',
-        default = 0.5,
-        minValue = 0.1,
-        maxValue = 1.0,
-        valueStep = 0.01,
-        valueFormat = formatter, -- callback function or a string for string.format
-        new = true,
-    },
-    {
-        key = 'myMenu',
-        type = 'menu',
-        title = 'My Menu',
-        tooltip = 'Longer description of the menu in a tooltip',
-        default = 'key1',
-        options = {
-            key1 = 'First option',
-            key2 = 'Second option',
-            key3 = 'Third option',
-        },
-        new = false,
-    },
-    {
-        key = 'myColor',
-        type = 'colorpicker',
-        title = 'My Color',
-        tooltip = 'Longer description of the color in a tooltip',
-        default = 'ff00ff', -- either "RRGGBB" or "AARRGGBB" format
-        new = false,
-    }
-})
-```
-
-***
-
-### namespace:RegisterSubSettings(_name_, _settings_)
-
-Registers a set of `settings` as a sub-category. `name` must be unique.  
-The values will be stored by the `settings`' objects' `key` in the previously created savedvariables.
-
-The `settings` are identical to that of `namespace:RegisterSettings`.
-
-***
-
-### namespace:RegisterSubSettingsCanvas(_name_, _callback_)
-
-Registers a canvas sub-category. This does not handle savedvariables.
-
-`name` must be unique, and `callback` is called with a canvas `frame` as payload.
-
-Canvas frame has a custom method `SetDefaultsHandler` which takes a callback as arg1.
-This callback is triggered when the "Defaults" button is clicked.
-
-***
-
-### namespace:RegisterSettingsSlash(_..._)
-
-Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and will open the interface options for this addon.
-
-***
-
-### namespace:LoadOptions(_savedvariables_, _defaults_)
-
-Loads a set of `savedvariables`, with `defaults` being set if they don't exist.
-
-Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
-
-***
-
-### namespace:LoadExtraOptions(_defaults_)
-
-Loads a set of extra savedvariables, with `defaults` being set if they don't exist.  
-Requires options to be loaded.
-
-Will trigger `namespace:TriggerOptionCallback(key, value)` for each pair.
-
-***
-
-### namespace:GetOption(_key_)
-
-Returns the value for the given option `key`.
-
-***
-
-### namespace:GetOptionDefault(_key_)
-
-Returns the default value for the given option `key`.
 
 ***
 
