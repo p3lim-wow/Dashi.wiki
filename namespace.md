@@ -446,6 +446,15 @@ Trigger all registered option callbacks for the given `key`, supplying the `valu
 
 ***
 
+### namespace:RegisterMapSettings(_savedvariable_, _settings_)
+
+Registers a set of `settings` with the interface options panel.  
+The values will be stored by the `settings`' objects' `key` in `savedvariables`.
+
+The `settings` object is identical to the one for [RegisterSetting](namespaceregistersettingssavedvariables-settings).  
+
+***
+
 ### namespace:CreateFrame(_..._)
 
 A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mixed in with `namespace.eventMixin`.
