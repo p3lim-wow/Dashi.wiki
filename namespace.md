@@ -6,6 +6,31 @@ local _, namespace = ...
 
 ***
 
+### namespace:IsRetail()
+
+Checks if the current client is running the "retail" version.
+
+***
+
+### namespace:IsClassicEra()
+
+Checks if the current client is running the "classic era" version (e.g. vanilla).
+
+***
+
+### namespace:IsClassic()
+
+Checks if the current client is running the "classic" version.
+
+***
+
+### namespace:HasBuild(_buildNumber_[, _interfaceVersion_])
+
+Checks if the current client is running a build equal to or newer than the specified.  
+Optionally also check against the interface version.
+
+***
+
 ### namespace:Defer(_callback_[, _..._])
 
 Defers a function `callback` (with optional arguments) until after combat ends.  
@@ -172,6 +197,25 @@ end)
 
 ***
 
+### namespace:tsize(_table_)
+
+Returns the number of entries in the `table`.  
+Works for associative tables as opposed to `#table`.
+
+***
+
+### namespace:startswith(_str_, _contents_)
+
+Checks if the first string starts with the 2nd string.
+
+***
+
+### namespace:IsAddOnEnabled(addonName)
+
+Checks whether the addon exists and is enabled.
+
+***
+
 ### namespace:HookAddOn(_addonName_, _callback_)
 
 Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
@@ -203,51 +247,19 @@ print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no lo
 
 ***
 
-### namespace:IsRetail()
-
-Checks if the current client is running the "retail" version.
-
-***
-
-### namespace:IsClassicEra()
-
-Checks if the current client is running the "classic era" version (e.g. vanilla).
-
-***
-
-### namespace:IsClassic()
-
-Checks if the current client is running the "classic" version.
-
-***
-
-### namespace:HasBuild(_buildNumber_[, _interfaceVersion_])
-
-Checks if the current client is running a build equal to or newer than the specified.  
-Optionally also check against the interface version.
-
-***
-
 ### namespace:ArgCheck(arg, argIndex, type[, type...])
 
 Checks if the argument `arg` at position `argIndex` is of type(s).
 
 ***
 
-### namespace:Hide(_object_[, _child_,...])
+### namespace:ExtractFieldsFromUnitGUID(_guid_)
 
-Forcefully hide an `object`, or its `child`.  
-It will recurse down to the last child if provided.
-
-***
-
-### namespace:ExtractIDFromGUID(_guid_)
-
-Returns the integer `id` from the given [`guid`](https://warcraft.wiki.gg/wiki/GUID).
+Returns the individual fields from the given [`guid`](https://warcraft.wiki.gg/wiki/GUID), typecast to their correct types.
 
 ***
 
-### namespace:GetNPCID(_unit_)
+### namespace:GetUnitID(_unit_)
 
 Returns the integer `id` of the given [`unit`](https://warcraft.wiki.gg/wiki/UnitId).
 
@@ -295,22 +307,16 @@ Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`
 
 ***
 
-### namespace:IsAddOnEnabled(addonName)
+### namespace:FormatTime(_timeInSeconds_)
 
-Checks whether the addon exists and is enabled.
-
-***
-
-### namespace:tsize(_table_)
-
-Returns the number of entries in the `table`.  
-Works for associative tables as opposed to `#table`.
+Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 ***
 
-### namespace:startswith(_str_, _contents_)
+### namespace:Hide(_object_[, _child_,...])
 
-Checks if the first string starts with the 2nd string.
+Forcefully hide an `object`, or its `child`.  
+It will recurse down to the last child if provided.
 
 ***
 
