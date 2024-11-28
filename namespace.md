@@ -73,6 +73,12 @@ Unregisters a [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `ca
 
 ***
 
+### namespace.eventMixin:UnregisterAllEvents(_callback_)
+
+Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
+
+***
+
 ### namespace.eventMixin:IsEventRegistered(_event_, _callback_)
 
 Checks if the [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
