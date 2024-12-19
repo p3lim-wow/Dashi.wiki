@@ -271,6 +271,14 @@ Returns the integer `id` of the given [`unit`](https://warcraft.wiki.gg/wiki/Uni
 
 ***
 
+### namespace:GetNPCName(_npcID_)
+
+Returns the name for the NPC by the given `npcID`.
+
+Warning: this depends on the cache, and might not yield results the first time.
+
+***
+
 ### namespace:GetItemLinkFromID(_itemID_)
 
 Generates an [item link](https://warcraft.wiki.gg/wiki/ItemLink) from an `itemID`.  
