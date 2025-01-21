@@ -142,7 +142,7 @@ If the callback returns positive it will be unregistered.
 
 ### namespace:OnLoad() ![](https://img.shields.io/badge/function-blue)
 
-Shorthand for the [`ADDON_LOADED`](https://warcraft.wiki.gg/wiki/ADDON_LOADED) for the addon.
+Shorthand for the [`ADDON_LOADED`](https://warcraft.wiki.gg/wiki/ADDON_LOADED) event for the addon.
 
 Usage:
 ```lua
@@ -155,7 +155,7 @@ end
 
 ### namespace:OnLogin() ![](https://img.shields.io/badge/function-blue)
 
-Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
+Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN) event.
 
 Usage:
 ```lua
@@ -254,6 +254,12 @@ Checks whether the addon exists and is enabled.
 ### namespace:HookAddOn(_addonName_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
+
+***
+
+### namespace.L ![](https://img.shields.io/badge/object-teal)
+
+Metatable used specifically for managing localizations, see below for interactions.
 
 ***
 
@@ -372,6 +378,13 @@ Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 Forcefully hide an `object`, or its `child`.  
 It will recurse down to the last child if provided.
+
+Usage:
+```lua
+namespace:Hide('ChatFrame2')
+namespace:Hide('MinimapCluster', 'InstanceDifficulty')
+namespace:Hide(someFrame, 'ResetButton')
+```
 
 ***
 
@@ -509,10 +522,10 @@ Trigger all registered option callbacks for the given `key`, supplying the `valu
 
 ### namespace:RegisterMapSettings(_savedvariable_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
-Registers a set of `settings` to inject into the world map tracking menu.
+Registers a set of `settings` to inject into the world map tracking menu.  
 The values will be stored by the `settings`' objects' `key` in `savedvariables`.
 
-The `settings` object is identical to the one for [RegisterSetting](namespaceregistersettingssavedvariables-settings).  
+The `settings` object is identical to the one for [namespace:RegisterSetting()](#namespaceregistersettingssavedvariables-settings-).
 
 ***
 
@@ -531,7 +544,7 @@ Use this specifically to create clickable buttons.
 
 ### namespace:CreateScrollList(_parent_) ![](https://img.shields.io/badge/function-blue)
 
-Creates and returns a scroll box with scroll bar and a data provider in a list representation.
+Creates and returns a scroll box with scroll bar and a data provider in a list representation.  
 It gets automatically sized to fill the space of the parent.
 
 It provides the following methods, and is initialized whenever data is provided, so do that last.
