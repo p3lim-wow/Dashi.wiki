@@ -6,32 +6,32 @@ local _, namespace = ...
 
 ***
 
-### namespace:IsRetail()
+### namespace:IsRetail() ![](https://img.shields.io/badge/function-blue)
 
 Checks if the current client is running the "retail" version.
 
 ***
 
-### namespace:IsClassicEra()
+### namespace:IsClassicEra() ![](https://img.shields.io/badge/function-blue)
 
 Checks if the current client is running the "classic era" version (e.g. vanilla).
 
 ***
 
-### namespace:IsClassic()
+### namespace:IsClassic() ![](https://img.shields.io/badge/function-blue)
 
 Checks if the current client is running the "classic" version.
 
 ***
 
-### namespace:HasBuild(_buildNumber_[, _interfaceVersion_])
+### namespace:HasBuild(_buildNumber_[, _interfaceVersion_]) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the current client is running a build equal to or newer than the specified.  
 Optionally also check against the interface version.
 
 ***
 
-### namespace:Defer(_callback_[, _..._])
+### namespace:Defer(_callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Defers a function `callback` (with optional arguments) until after combat ends.  
 Callback can be the global name of a function.  
@@ -39,18 +39,18 @@ Triggers immediately if player is not in combat.
 
 ***
 
-### namespace:DeferMethod(_object_, _method_[, _..._])
+### namespace:DeferMethod(_object_, _method_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Defers a `method` on `object` (with optional arguments) until after combat ends.  
 Triggers immediately if player is not in combat.
 
 ***
 
-### namespace.eventMixin
+### namespace.eventMixin ![](https://img.shields.io/badge/object-teal)
 
 A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://en.wikipedia.org/wiki/Mixin).
 
-These methods are also available as methods directly on `namespace`, e.g:
+These methods are mixed into `namespace`, and thus are available directly, e.g:
 
 ```lua
 namespace:RegisterEvent('BAG_UPDATE', function(self, ...)
@@ -60,78 +60,78 @@ end)
 
 ***
 
-### namespace.eventMixin:RegisterEvent(_event_, _callback_)
+### namespace.eventMixin:RegisterEvent(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
 If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace.eventMixin:UnregisterEvent(_event_, _callback_)
+### namespace.eventMixin:UnregisterEvent(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Unregisters a [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:UnregisterAllEvents(_callback_)
+### namespace.eventMixin:UnregisterAllEvents(_callback_) ![](https://img.shields.io/badge/function-blue)
 
 Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:IsEventRegistered(_event_, _callback_)
+### namespace.eventMixin:IsEventRegistered(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
 
 ***
 
-### namespace.eventMixin:TriggerEvent(_event_[, _..._])
+### namespace.eventMixin:TriggerEvent(_event_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the `event` (with optional arguments) on all registered callbacks.  
 If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_)
+### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
 If the callback returns positive it will be unregistered for that unit.
 
 ***
 
-### namespace.eventMixin:UnregisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_)
+### namespace.eventMixin:UnregisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Unregisters a [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:IsUnitEventRegistered(_event_, _unit_[, _unitN,..._], _callback_)
+### namespace.eventMixin:IsUnitEventRegistered(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
 
 ***
 
-### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _unitN,..._][, _..._])
+### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _unitN,..._][, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific `event` (with optional arguments) on all registered callbacks.  
 If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace.eventMixin:RegisterCombatEvent(_subEvent_, _callback_)
+### namespace.eventMixin:RegisterCombatEvent(_subEvent_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) with the `callback` function.  
 If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace.eventMixin:UnregisterCombatEvent(_subEvent_, _callback_)
+### namespace.eventMixin:UnregisterCombatEvent(_subEvent_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Unregisters a [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:TriggerCombatEvent(_subEvent_)
+### namespace.eventMixin:TriggerCombatEvent(_subEvent_) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) on all registered callbacks.  
 If the callback returns positive it will be unregistered.
@@ -140,7 +140,7 @@ If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace:OnLoad()
+### namespace:OnLoad() ![](https://img.shields.io/badge/function-blue)
 
 Shorthand for the [`ADDON_LOADED`](https://warcraft.wiki.gg/wiki/ADDON_LOADED) for the addon.
 
@@ -153,7 +153,7 @@ end
 
 ***
 
-### namespace:OnLogin()
+### namespace:OnLogin() ![](https://img.shields.io/badge/function-blue)
 
 Shorthand for the [`PLAYER_LOGIN`](https://warcraft.wiki.gg/wiki/PLAYER_LOGIN).
 
@@ -166,7 +166,7 @@ end
 
 ***
 
-### namespace:_event_
+### namespace:_event_ ![](https://img.shields.io/badge/function-blue)
 
 Registers a  to an anonymous function.
 
@@ -175,11 +175,15 @@ Usage:
 function namespace:BAG_UPDATE(bagID)
     -- do something
 end
+-- or
+namespace.BAG_UPDATE = function(self, bagID)
+    -- do something
+end
 ```
 
 ***
 
-### namespace:_event_([_..._])
+### namespace:_event_([_..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger all registered anonymous `event` callbacks, with optional arguments.
 
@@ -190,7 +194,7 @@ namespace:BAG_UPDATE(1) -- triggers the above example
 
 ***
 
-### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_)
+### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers chat slash `command`(s) with a `callback` function.
 
@@ -203,20 +207,20 @@ end)
 
 ***
 
-### namespace:tsize(_tbl_)
+### namespace:tsize(_tbl_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the number of entries in the table `tbl`.  
 Works for associative tables as opposed to `#table`.
 
 ***
 
-### namespace:startswith(_str_, _contents_)
+### namespace:startswith(_str_, _contents_) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the first string starts with the 2nd string.
 
 ***
 
-### namespace:T(_tbl_[, _..._])
+### namespace:T(_tbl_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Returns the table _`tbl`_ with meta methods.
 
@@ -241,19 +245,19 @@ t + {'five', 'six'} --> {'one', 'two', 'three', 'five', 'six'}
 
 ***
 
-### namespace:IsAddOnEnabled(addonName)
+### namespace:IsAddOnEnabled(addonName) ![](https://img.shields.io/badge/function-blue)
 
 Checks whether the addon exists and is enabled.
 
 ***
 
-### namespace:HookAddOn(_addonName_, _callback_)
+### namespace:HookAddOn(_addonName_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a hook for when an addon with the name `addonName` loads with a `callback` function.
 
 ***
 
-### namespace.L(_locale_)[`string`]
+### namespace.L(_locale_)[`string`] ![](https://img.shields.io/badge/function-blue)
 
 Sets a localization `string` for the given `locale`.
 
@@ -265,7 +269,7 @@ L['New string'] = 'Neue saite'
 
 ***
 
-### namespace.L[`string`]
+### namespace.L[`string`] ![](https://img.shields.io/badge/object-teal)
 
 Reads a localized `string` for the active locale.  
 If a localized string for the active locale is not available the `string` will be read back.
@@ -278,7 +282,7 @@ print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no lo
 
 ***
 
-### namespace:ArgCheck(arg, argIndex, type[, type...])
+### namespace:ArgCheck(arg, argIndex, type[, type...]) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the argument `arg` at position `argIndex` is of type(s).
 
@@ -290,13 +294,13 @@ Returns the individual fields from the given [`guid`](https://warcraft.wiki.gg/w
 
 ***
 
-### namespace:GetUnitID(_unit_)
+### namespace:GetUnitID(_unit_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the integer `id` of the given [`unit`](https://warcraft.wiki.gg/wiki/UnitId).
 
 ***
 
-### namespace:GetNPCName(_npcID_)
+### namespace:GetNPCName(_npcID_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the name for the NPC by the given `npcID`.
 
@@ -304,26 +308,26 @@ Warning: this depends on the cache, and might not yield results the first time.
 
 ***
 
-### namespace:GetItemLinkFromID(_itemID_)
+### namespace:GetItemLinkFromID(_itemID_) ![](https://img.shields.io/badge/function-blue)
 
 Generates an [item link](https://warcraft.wiki.gg/wiki/ItemLink) from an `itemID`.  
 This is a crude generation and won't have valid data for complex items.
 
 ***
 
-### namespace:GetPlayerMapID()
+### namespace:GetPlayerMapID() ![](https://img.shields.io/badge/function-blue)
 
 Returns the ID of the current map the zone the player is located in.
 
 ***
 
-### namespace:GetPlayerPosition(_mapID_)
+### namespace:GetPlayerPosition(_mapID_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the `x` and `y` coordinates for the player in the given `mapID` (if they are valid).
 
 ***
 
-### namespace:GetUnitAura(_unit_, _spellID_, _filter_)
+### namespace:GetUnitAura(_unit_, _spellID_, _filter_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the aura by `spellID` on the [`unit`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.
 
@@ -333,57 +337,57 @@ Returns the aura by `spellID` on the [`unit`](https://warcraft.wiki.gg/wiki/Unit
 
 ***
 
-### namespace:CreateColor(r, g, b[, a])
+### namespace:CreateColor(r, g, b[, a]) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for CreateColor that can handle >1-255 range as well.  
 Alpha (`a`) will always be in the 0-1 range.
 
 ***
 
-### namespace:CreateColor(hex)
+### namespace:CreateColor(hex) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`).
 
 ***
 
-### namespace:FormatTime(_timeInSeconds_)
+### namespace:FormatTime(_timeInSeconds_) ![](https://img.shields.io/badge/function-blue)
 
 Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 ***
 
-### namespace:Hide(_object_[, _child_,...])
+### namespace:Hide(_object_[, _child_,...]) ![](https://img.shields.io/badge/function-blue)
 
 Forcefully hide an `object`, or its `child`.  
 It will recurse down to the last child if provided.
 
 ***
 
-### namespace:Print(_..._)
+### namespace:Print(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Prints out a message in the chat frame, prefixed with the addon name in color.
 
 ***
 
-### namespace:Printf(_fmt_, _..._)
+### namespace:Printf(_fmt_, _..._) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for `namespace:Print(...)` and `string.format`.
 
 ***
 
-### namespace:Dump(_object_[, _startKey_])
+### namespace:Dump(_object_[, _startKey_]) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for `DevTools_Dump`.
 
 ***
 
-### namespace:DumpUI(_object_)
+### namespace:DumpUI(_object_) ![](https://img.shields.io/badge/function-blue)
 
 Similar to `namespace:Dump(object)`; a wrapper for the graphical version.
 
 ***
 
-### namespace:RegisterSettings(_savedvariables_, _settings_)
+### namespace:RegisterSettings(_savedvariables_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a set of `settings` with the interface options panel.  
 The values will be stored by the `settings`' objects' `key` in `savedvariables`.
@@ -435,7 +439,7 @@ namespace:RegisterSettings('MyAddOnDB', {
 
 ***
 
-### namespace:RegisterSubSettings(_name_, _settings_)
+### namespace:RegisterSubSettings(_name_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a set of `settings` as a sub-category. `name` must be unique.  
 The savedvariables will be stored under the main savedvariables in a table entry named after `name`.
@@ -444,7 +448,7 @@ The `settings` are identical to that of `namespace:RegisterSettings`.
 
 ***
 
-### namespace:RegisterSubSettingsCanvas(_name_, _callback_)
+### namespace:RegisterSubSettingsCanvas(_name_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a canvas sub-category. This does not handle savedvariables.
 
@@ -455,43 +459,43 @@ This callback is triggered when the "Defaults" button is clicked.
 
 ***
 
-### namespace:RegisterSettingsSlash(_..._)
+### namespace:RegisterSettingsSlash(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and will open the settings panel for this addon.
 
 ***
 
-### namespace:GetOption(_key_)
+### namespace:GetOption(_key_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the value for the given option `key`.
 
 ***
 
-### namespace:SetOption(_key_, _value_)
+### namespace:SetOption(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
 
 Sets a new `value` to the given options `key`.
 
 ***
 
-### namespace:AreOptionsLoaded()
+### namespace:AreOptionsLoaded() ![](https://img.shields.io/badge/function-blue)
 
 Checks to see if the savedvariables has been loaded in the game.
 
 ***
 
-### namespace:RegisterOptionCallback(_key_, _callback_)
+### namespace:RegisterOptionCallback(_key_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Register a `callback` function with the option `key`.
 
 ***
 
-### namespace:TriggerOptionCallbacks(_key_, _value_)
+### namespace:TriggerOptionCallbacks(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
 
 Trigger all registered option callbacks for the given `key`, supplying the `value`.
 
 ***
 
-### namespace:RegisterMapSettings(_savedvariable_, _settings_)
+### namespace:RegisterMapSettings(_savedvariable_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a set of `settings` to inject into the world map tracking menu.
 The values will be stored by the `settings`' objects' `key` in `savedvariables`.
@@ -500,20 +504,20 @@ The `settings` object is identical to the one for [RegisterSetting](namespacereg
 
 ***
 
-### namespace:CreateFrame(_..._)
+### namespace:CreateFrame(_..._) ![](https://img.shields.io/badge/function-blue)
 
 A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mixed in with `namespace.eventMixin`.
 
 ***
 
-### namespace:CreateButton(...)
+### namespace:CreateButton(...) ![](https://img.shields.io/badge/function-blue)
 
 A wrapper for `namespace:CreateFrame(...)`, but will handle key direction preferences of the client.  
 Use this specifically to create clickable buttons.
 
 ***
 
-### namespace:CreateScrollList(_parent_)
+### namespace:CreateScrollList(_parent_) ![](https://img.shields.io/badge/function-blue)
 
 Creates and returns a scroll box with scroll bar and a data provider in a list representation.
 It gets automatically sized to fill the space of the parent.
@@ -537,7 +541,7 @@ It provides the following methods, and is initialized whenever data is provided,
 
 ***
 
-### namespace:CreateScrollGrid(_parent_)
+### namespace:CreateScrollGrid(_parent_) ![](https://img.shields.io/badge/function-blue)
 
 Creates and returns a scroll box with scroll bar and a data provider in a grid representation.  
 It gets automatically sized to fill the space of the parent.
