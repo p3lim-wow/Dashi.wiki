@@ -302,7 +302,7 @@ print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no lo
 
 ### namespace:ArgCheck(arg, argIndex, type[, type...]) ![](https://img.shields.io/badge/function-blue)
 
-Checks if the argument `arg` at position `argIndex` is of type(s).
+Checks if the argument `arg` at position `argIndex` is of `type`(s).
 
 ***
 
