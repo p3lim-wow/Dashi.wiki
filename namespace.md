@@ -436,6 +436,7 @@ namespace:RegisterSettings('MyAddOnDB', {
         maxValue = 1.0,
         valueStep = 0.01,
         valueFormat = formatter, -- callback function or a string for string.format
+        requires = 'myToggle', -- optional dependency on another setting (must be a "toggle")
     },
     {
         key = 'myMenu',
@@ -448,6 +449,7 @@ namespace:RegisterSettings('MyAddOnDB', {
             {value = key2, label = 'Second option'},
             {value = key3, label = 'Third option'},
         },
+        requires = 'myToggle', -- optional dependency on another setting (must be a "toggle")
     },
     {
         key = 'myColor',
@@ -455,6 +457,7 @@ namespace:RegisterSettings('MyAddOnDB', {
         title = 'My Color',
         tooltip = 'Longer description of the color in a tooltip',
         default = 'ff00ff', -- either "RRGGBB" or "AARRGGBB" format
+        requires = 'myToggle', -- optional dependency on another setting (must be of type "toggle")
     }
 })
 ```
