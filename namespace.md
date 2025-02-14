@@ -220,13 +220,13 @@ Checks if the first string starts with the 2nd string.
 
 ***
 
-### namespace:T(_tbl_[, _mixin_, ...]) ![](https://img.shields.io/badge/function-blue)
+### namespace:T([_tbl_[, _mixin_, ...] ]) ![](https://img.shields.io/badge/function-blue)
 
-Returns the table _`tbl`_ with meta methods.
+Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new empty table is used.
 
 Included are all meta methods from the `table` library, as well as a few extra handy methods:
 
-- `tbl:size()` returns the length of the table irregardless if it's indexed or associative
+- `tbl:size()` returns the number of entries in the table
 - `tbl:contains(value)` returns `true` if the table contains the given `value`, otherwise `false`
 - `tbl:merge(t)` merges (and returns) the table with the supplied table `t`
     - can also be used by using an addition arithmetic metamethod
@@ -242,6 +242,12 @@ t:size() --> 3
 t:contains('four') --> false
 t + {'five', 'six'} --> {'one', 'two', 'three', 'five', 'six'}
 ```
+
+***
+
+### namespace:sub(_string_, start[, stop])
+
+A UTF-8 aware [`string.sub`](https://warcraft.wiki.gg/wiki/API_strsub).
 
 ***
 
