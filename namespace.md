@@ -247,7 +247,7 @@ t + {'five', 'six'} --> {'one', 'two', 'three', 'five', 'six'}
 
 ### namespace:sub(_string_, start[, stop])
 
-A UTF-8 aware [`string.sub`](https://warcraft.wiki.gg/wiki/API_strsub).
+UTF-8 aware [`string.sub`](https://warcraft.wiki.gg/wiki/API_strsub).
 
 ***
 
@@ -312,7 +312,7 @@ Checks if the argument `arg` at position `argIndex` is of `type`(s).
 
 ***
 
-### namespace:ExtractFieldsFromUnitGUID(_guid_)
+### namespace:ExtractFieldsFromUnitGUID(_guid_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the individual fields from the given [`guid`](https://warcraft.wiki.gg/wiki/GUID), typecast to their correct types.
 
@@ -328,7 +328,7 @@ Returns the integer `id` of the given [`unit`](https://warcraft.wiki.gg/wiki/Uni
 
 Returns the name for the NPC by the given `npcID`.
 
-Warning: this depends on the cache, and might not yield results the first time.
+* Warning: this depends on the cache, and might not yield results the first time.
 
 ***
 
@@ -341,7 +341,7 @@ This is a crude generation and won't have valid data for complex items.
 
 ### namespace:GetPlayerMapID() ![](https://img.shields.io/badge/function-blue)
 
-Returns the ID of the current map the zone the player is located in.
+Returns the ID of the current map/zone the player is located in.
 
 ***
 
