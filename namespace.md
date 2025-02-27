@@ -31,6 +31,36 @@ Optionally also check against the interface version.
 
 ***
 
+### namespace:RegisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
+
+Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+
+***
+
+### namespace:UnregisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
+
+Unregisters an existing `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+
+***
+
+### namespace:UnregisterAllCallbacks(_event_) ![](https://img.shields.io/badge/function-blue)
+
+Unregisters all callbacks registered with the `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+
+***
+
+### namespace:IsCallbackRegistered(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
+
+Checks if the `event` is registered with the `callback` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+
+***
+
+### namespace:TriggerCallback(_event_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+
+Trigger the callback `event` (with optional arguments) in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+
+***
+
 ### namespace:Defer(_callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Defers a function `callback` (with optional arguments) until after combat ends.  
