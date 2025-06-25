@@ -109,9 +109,9 @@ Unregisters a [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `ca
 
 ***
 
-### namespace.eventMixin:UnregisterAllEvents(_callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:UnregisterAllEvents([_callback_]) ![](https://img.shields.io/badge/function-blue)
 
-Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
+Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events), or specifically from the `callback` function.
 
 ***
 
