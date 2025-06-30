@@ -499,7 +499,7 @@ namespace:RegisterSettings('MyAddOnDB', {
         minValue = 0.1,
         maxValue = 1.0,
         valueStep = 0.01, -- (optional) step value, defaults to 1
-        valueFormat = formatter, -- callback function or a string for string.format
+        valueFormat = formatter, -- (optional) callback function or a string for string.format
         requires = 'myToggle', -- (optional) dependency on another setting (must be a "toggle")
     },
     {
