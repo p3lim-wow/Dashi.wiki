@@ -547,6 +547,12 @@ This callback is triggered when the "Defaults" button is clicked.
 
 ***
 
+### namespace:OpenSettings() ![](https://img.shields.io/badge/function-blue)
+
+Opens the settings panel for this addon.
+
+***
+
 ### namespace:RegisterSettingsSlash(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and will open the settings panel for this addon.
