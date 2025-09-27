@@ -392,6 +392,8 @@ Returns the `x` and `y` coordinates for the player in the given `mapID` (if they
 Returns the aura by `spellID` on the [`unitID`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.  
 See [UnitAura](https://warcraft.wiki.gg/wiki/API_C_UnitAuras.GetAuraDataByIndex#Filters) for the `filter` arg.
 
+`filter` no longer works as of patch 11.2.5, as this method just wraps a C_UnitAuras method directly.
+
 ***
 
 ### namespace:CreateColor(r, g, b[, a]) ![](https://img.shields.io/badge/function-blue)
