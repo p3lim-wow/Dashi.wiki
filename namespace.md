@@ -256,7 +256,7 @@ Checks if the first string starts with the 2nd string.
 
 ***
 
-### namespace:T([_tbl_[, _mixin_, ...] ]) ![](https://img.shields.io/badge/function-blue)
+### namespace:T([_tbl_]) ![](https://img.shields.io/badge/function-blue)
 
 Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new empty table is used.
 
