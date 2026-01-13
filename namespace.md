@@ -202,6 +202,19 @@ end
 
 ***
 
+### namespace:OnLogout() ![](https://img.shields.io/badge/function-blue)
+
+Shorthand for the [`PLAYER_LOGOUT`](https://warcraft.wiki.gg/wiki/PLAYER_LOGOUT) event.
+
+Usage:
+```lua
+function namespace:OnLogout()
+    -- player has logged in!
+end
+```
+
+***
+
 ### namespace:_event_ ![](https://img.shields.io/badge/function-blue)
 
 Registers a  to an anonymous function.
@@ -348,19 +361,13 @@ Checks if the argument `arg` at position `argIndex` is of `type`(s).
 
 ***
 
-### namespace:ExtractFieldsFromUnitGUID(_guid_) ![](https://img.shields.io/badge/function-blue)
-
-Returns the individual fields from the given [`guid`](https://warcraft.wiki.gg/wiki/GUID), typecast to their correct types.
-
-***
-
 ### namespace:GetUnitID(_unit_) ![](https://img.shields.io/badge/function-blue)
 
-Returns the integer `id` of the given [`unit`](https://warcraft.wiki.gg/wiki/UnitId).
+Returns the creature ID for the given [`unit`](https://warcraft.wiki.gg/wiki/UnitId).
 
 ***
 
-### namespace:GetNPCName(_npcID_) ![](https://img.shields.io/badge/function-blue)
+### namespace:GetCreatureName(_creatureID_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the name for the NPC by the given `npcID`.
 
@@ -387,12 +394,9 @@ Returns the `x` and `y` coordinates for the player in the given `mapID` (if they
 
 ***
 
-### namespace:GetUnitAura(_unitID_, _spellID_[, _filter_]) ![](https://img.shields.io/badge/function-blue)
+### namespace:GetUnitAura(_unitID_, _spellID_) ![](https://img.shields.io/badge/function-blue)
 
-Returns the aura by `spellID` on the [`unitID`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.  
-See [UnitAura](https://warcraft.wiki.gg/wiki/API_C_UnitAuras.GetAuraDataByIndex#Filters) for the `filter` arg.
-
-`filter` no longer works as of patch 11.2.5, as this method just wraps a C_UnitAuras method directly.
+Returns the aura by `spellID` on the [`unitID`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.
 
 ***
 
