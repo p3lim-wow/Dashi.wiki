@@ -12,15 +12,39 @@ Checks if the current client is running the "retail" version.
 
 ***
 
-### namespace:IsClassicEra() ![](https://img.shields.io/badge/function-blue)
+### namespace:IsVanilla() ![](https://img.shields.io/badge/function-blue)
 
-Checks if the current client is running the "classic era" version (e.g. vanilla).
+Checks if the current client vanilla.
+
+***
+
+### namespace:IsBurningCrusade() ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is tbc.
+
+***
+
+### namespace:IsWrath() ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is wrath.
+
+***
+
+### namespace:IsCataclysm() ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is cataclysm.
+
+***
+
+### namespace:IsMists() ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is mists.
 
 ***
 
 ### namespace:IsClassic() ![](https://img.shields.io/badge/function-blue)
 
-Checks if the current client is running the "classic" version.
+Alias for the latest classic version method from the above.
 
 ***
 
