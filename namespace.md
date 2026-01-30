@@ -326,7 +326,7 @@ UTF-8 aware [`string.sub`](https://warcraft.wiki.gg/wiki/API_strsub).
 
 ### namespace:IsAddOnEnabled(addonName) ![](https://img.shields.io/badge/function-blue)
 
-Checks whether the addon exists and is enabled.
+Checks whether the addon exists, is loadable, and is enabled.
 
 ***
 
