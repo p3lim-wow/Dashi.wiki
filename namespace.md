@@ -550,7 +550,7 @@ namespace:RegisterSettings('MyAddOnDB', {
         type = 'color',
         title = 'My Color',
         tooltip = 'Longer description of the color in a tooltip',
-        default = 'ff00ff', -- either "RRGGBB" or "AARRGGBB" format, the latter enables opacity
+        default = 'ffff00ff', -- "AARRGGBB" format
     }
 })
 ```
