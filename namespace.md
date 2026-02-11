@@ -641,6 +641,19 @@ Use this specifically to create clickable buttons.
 
 ***
 
+### namespace:GetTooltip(_..._) ![](https://img.shields.io/badge/function-blue)
+
+Creates and returns a tooltip specific for the addon.  
+The variable arguments are passed to [SetOwner](https://warcraft.wiki.gg/wiki/API_GameTooltip_SetOwner) if provided.
+
+***
+
+### namespace:HideTooltip() ![](https://img.shields.io/badge/function-blue)
+
+Hide the tooltip created above.
+
+***
+
 ### namespace:CreateScrollList(_parent_) ![](https://img.shields.io/badge/function-blue)
 
 Creates and returns a scroll box with scroll bar and a data provider in a list representation.  
