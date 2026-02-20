@@ -178,28 +178,6 @@ If the callback returns positive it will be unregistered.
 
 ***
 
-### namespace.eventMixin:RegisterCombatEvent(_subEvent_, _callback_) ![](https://img.shields.io/badge/function-blue)
-
-Registers a [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) with the `callback` function.  
-If the callback returns positive it will be unregistered.
-
-***
-
-### namespace.eventMixin:UnregisterCombatEvent(_subEvent_, _callback_) ![](https://img.shields.io/badge/function-blue)
-
-Unregisters a [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) from the `callback` function.
-
-***
-
-### namespace.eventMixin:TriggerCombatEvent(_subEvent_) ![](https://img.shields.io/badge/function-blue)
-
-Manually trigger the [combat `subEvent`](https://warcraft.wiki.gg/wiki/COMBAT_LOG_EVENT) on all registered callbacks.  
-If the callback returns positive it will be unregistered.
-
-* Note: this is pretty useless on it's own, and should only ever be triggered by the event system.
-
-***
-
 ### namespace:OnLoad() ![](https://img.shields.io/badge/function-blue)
 
 Shorthand for the [`ADDON_LOADED`](https://warcraft.wiki.gg/wiki/ADDON_LOADED) event for the addon.
