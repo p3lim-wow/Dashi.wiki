@@ -612,7 +612,7 @@ A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mi
 
 ***
 
-### namespace:CreateButton(...) ![](https://img.shields.io/badge/function-blue)
+### namespace:CreateButton(_..._) ![](https://img.shields.io/badge/function-blue)
 
 A wrapper for `namespace:CreateFrame(...)`, but will handle key direction preferences of the client.  
 Use this specifically to create clickable buttons.
@@ -623,6 +623,13 @@ Use this specifically to create clickable buttons.
 
 Creates and returns a tooltip specific for the addon.  
 The variable arguments are passed to [SetOwner](https://warcraft.wiki.gg/wiki/API_GameTooltip_SetOwner) if provided.
+
+***
+
+### namespace:GetTooltipWithDefaultAnchor(_[owner]_) ![](https://img.shields.io/badge/function-blue)
+
+Calls GetTooltip and anchors it to the default anchor.  
+This is a safe alternate to GameTooltip_SetDefaultAnchor.
 
 ***
 
