@@ -459,28 +459,6 @@ Similar to `namespace:Dump(object)`; a wrapper for the graphical version.
 
 ***
 
-### namespace:CreateMapPinTemplate(_name_[, _pinMixin_]) ![](https://img.shields.io/badge/function-blue)
-
-Creates and returns a world map pin template and pool with safe passthrough button support.  
-The `pinMixin` inherits `MapCanvasPinMixin`.
-
-***
-
-### namespace:AddMapPinProvider(_name_[, _pinMixin_[, _providerMixin_]]) ![](https://img.shields.io/badge/function-blue)
-
-Creates, registers, and returns a world map pin provider (and pins) with a few features:
-
-* taint-safe passthrough right button for the pins (see [namespace:CreateMapPinTemplate()](#namespacecreatemappintemplate-name-pinmixin-))
-* taint-safe event handler (same API as `MapCanvasDataProviderMixin` which it inherits)
-* short-hands for pin management:
-  * `self:AcquirePin([...])`
-  * `self:RemoveAllPins()`
-  * `self:EnumeratePins()`
-  * `self:GetNumPins()`
-  * `self:HasPins()`
-
-***
-
 ### namespace:RegisterSettings(_savedvariables_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a set of `settings` with the interface options panel.  
