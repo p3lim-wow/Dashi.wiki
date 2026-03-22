@@ -421,6 +421,22 @@ Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 ***
 
+### namespace:SafeSetTrue(_object, key_)
+
+Safely set `object`'s `key` to `true` without tainting it.
+
+Note: This is incredibly hacky and might be fixed.
+
+***
+
+### namespace:SafeSetNil(_object, key_)
+
+Safely set `object`'s `key` to `nil` without tainting it.
+
+Note: This is incredibly hacky and might be fixed.
+
+***
+
 ### namespace:Hide(_object_[, _child_,...]) ![](https://img.shields.io/badge/function-blue)
 
 Forcefully hide an `object`, or its `child`.  
