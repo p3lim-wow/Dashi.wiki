@@ -106,6 +106,20 @@ Triggers immediately if player is not in combat.
 
 ***
 
+### namespace:DeferEvent(_event_, _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+
+Defers a function `callback` (with optional arguments) until after combat ends and `event` has triggered.
+Triggers when `event` triggers if not in combat.
+
+***
+
+### namespace:DeferUnitEvent(_event_, _unit_[, _unitN,..._], _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+
+Defers a function `callback` (with optional arguments) until after combat ends and `event` has triggered for _unit_(s).
+Triggers when `event` triggers if not in combat.
+
+***
+
 ### namespace.eventMixin ![](https://img.shields.io/badge/object-teal)
 
 A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://en.wikipedia.org/wiki/Mixin).
