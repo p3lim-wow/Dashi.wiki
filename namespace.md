@@ -377,12 +377,6 @@ Checks if the argument `arg` at position `argIndex` is of `type`(s).
 
 ***
 
-### namespace:GetUnitID(_unit_) ![](https://img.shields.io/badge/function-blue)
-
-Returns the creature ID for the given [`unit`](https://warcraft.wiki.gg/wiki/UnitId).
-
-***
-
 ### namespace:GetCreatureName(_creatureID_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the name for the NPC by the given `npcID`.
@@ -406,13 +400,7 @@ Returns the ID of the current map/zone the player is located in.
 
 ### namespace:GetPlayerPosition(_mapID_) ![](https://img.shields.io/badge/function-blue)
 
-Returns the `x` and `y` coordinates for the player in the given `mapID` (if they are valid).
-
-***
-
-### namespace:GetUnitAura(_unitID_, _spellID_) ![](https://img.shields.io/badge/function-blue)
-
-Returns the aura by `spellID` on the [`unitID`](https://warcraft.wiki.gg/wiki/UnitId), if it exists.
+Returns a position vector object of coordinates for the player in the given `mapID` (if they are valid).
 
 ***
 
@@ -448,6 +436,12 @@ Note: This is incredibly hacky and might be fixed.
 Safely set `object`'s `key` to `nil` without tainting it.
 
 Note: This is incredibly hacky and might be fixed.
+
+***
+
+### namespace:GetEmptyBagSlot([includeReagentBag]) ![](https://img.shields.io/badge/function-blue)
+
+Returns the bagID and slotIndex of the first empty bag slot, if any.
 
 ***
 
