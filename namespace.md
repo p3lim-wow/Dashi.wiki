@@ -54,13 +54,6 @@ Checks if the current client is running an interface version equal to or newer t
 
 ***
 
-### namespace:HasBuild(_buildNumber_[, _interfaceVersion_]) ![](https://img.shields.io/badge/function-blue)
-
-Checks if the current client is running a build equal to or newer than the specified.  
-Optionally also check against the interface version.
-
-***
-
 ### namespace:RegisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
