@@ -130,7 +130,7 @@ end)
 ### namespace.eventMixin:RegisterEvent(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
-If the callback returns positive it will be unregistered.
+If the callback returns truthy it will be unregistered.
 
 ***
 
@@ -155,14 +155,14 @@ Checks if the [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registere
 ### namespace.eventMixin:TriggerEvent(_event_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the `event` (with optional arguments) on all registered callbacks.  
-If the callback returns positive it will be unregistered.
+If the callback returns truthy it will be unregistered.
 
 ***
 
 ### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
-If the callback returns positive it will be unregistered for that unit.
+If the callback returns truthy it will be unregistered for that unit.
 
 ***
 
@@ -178,10 +178,10 @@ Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `ev
 
 ***
 
-### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _unitN,..._][, _..._]) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific `event` (with optional arguments) on all registered callbacks.  
-If the callback returns positive it will be unregistered.
+If the callback returns truthy it will be unregistered.
 
 ***
 
@@ -237,17 +237,6 @@ end
 namespace.BAG_UPDATE = function(self, bagID)
     -- do something
 end
-```
-
-***
-
-### namespace:_event_([_..._]) ![](https://img.shields.io/badge/function-blue)
-
-Manually trigger all registered anonymous `event` callbacks, with optional arguments.
-
-Usage:
-```lua
-namespace:BAG_UPDATE(1) -- triggers the above example
 ```
 
 ***
@@ -361,12 +350,6 @@ Usage:
 print(namespace.L['New string']) --> "Neue saite" on german clients, "New string" on all others
 print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no localizations
 ```
-
-***
-
-### namespace:ArgCheck(arg, argIndex, type[, type...]) ![](https://img.shields.io/badge/function-blue)
-
-Checks if the argument `arg` at position `argIndex` is of `type`(s).
 
 ***
 
@@ -598,6 +581,25 @@ Registers a set of `settings` to inject into the world map tracking menu.
 The values will be stored by the `settings`' objects' `key` in `savedvariables`.
 
 The `settings` object is identical to the one for [namespace:RegisterSetting()](#namespaceregistersettingssavedvariables-settings-).
+
+***
+
+### namespace:ArgCheck(arg, argIndex, types[, message][, ...]) ![](https://img.shields.io/badge/function-blue)
+
+Checks if the argument `arg` at position `argIndex` is of `types`.  
+Types can be one or multiple types, separated by |.
+
+***
+
+### namespace:ArgAssert(state, argIndex, message[, ...]) ![](https://img.shields.io/badge/function-blue)
+
+If state is false; throw an error for arg at index `argIndex` with a `message`.
+
+***
+
+### namespace:Assert(state, message[, ...]) ![](https://img.shields.io/badge/function-blue)
+
+If state is false; throw an error with a `message`.
 
 ***
 
