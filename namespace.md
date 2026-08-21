@@ -56,31 +56,31 @@ Checks if the current client is running an interface version equal to or newer t
 
 ### namespace:RegisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
 
 ***
 
 ### namespace:UnregisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Unregisters an existing `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+Unregisters an existing `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
 
 ***
 
 ### namespace:UnregisterAllCallbacks(_event_) ![](https://img.shields.io/badge/function-blue)
 
-Unregisters all callbacks registered with the `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+Unregisters all callbacks registered with the `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
 
 ***
 
 ### namespace:IsCallbackRegistered(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Checks if the `event` is registered with the `callback` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+Checks if the `event` is registered with the `callback` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
 
 ***
 
 ### namespace:TriggerCallback(_event_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
-Trigger the callback `event` (with optional arguments) in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry)..
+Trigger the callback `event` (with optional arguments) in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
 
 ***
 
@@ -106,7 +106,7 @@ Triggers when `event` triggers if not in combat.
 
 ***
 
-### namespace:DeferUnitEvent(_event_, _unit_[, _unitN,..._], _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+### namespace:DeferUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Defers a function `callback` (with optional arguments) until after combat ends and `event` has triggered for _unit_(s).
 Triggers when `event` triggers if not in combat.
@@ -115,7 +115,7 @@ Triggers when `event` triggers if not in combat.
 
 ### namespace.eventMixin ![](https://img.shields.io/badge/object-teal)
 
-A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://en.wikipedia.org/wiki/Mixin).
+A multi-purpose [event](https://warcraft.wiki.gg/wiki/Events)-[mixin](https://warcraft.wiki.gg/wiki/API:Mixin).
 
 These methods are mixed into `namespace`, and thus are available directly, e.g:
 
@@ -159,28 +159,28 @@ If the callback returns truthy it will be unregistered.
 
 ***
 
-### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Registers a [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
+Registers a [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
 If the callback returns truthy it will be unregistered for that unit.
 
 ***
 
-### namespace.eventMixin:UnregisterUnitEvent(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:UnregisterUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Unregisters a [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
+Unregisters a [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:IsUnitEventRegistered(_event_, _unit_[, _unitN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:IsUnitEventRegistered(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
 
-Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
+Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
 
 ***
 
 ### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
-Manually trigger the [`unit`](https://warcraft.wiki.gg/wiki/UnitId)-specific `event` (with optional arguments) on all registered callbacks.  
+Manually trigger the [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific `event` (with optional arguments) on all registered callbacks.  
 If the callback returns truthy it will be unregistered.
 
 ***
@@ -226,7 +226,7 @@ end
 
 ### namespace:_event_ ![](https://img.shields.io/badge/function-blue)
 
-Registers a  to an anonymous function.
+Registers an event to a method on the namespace with the same name.
 
 Usage:
 ```lua
@@ -241,7 +241,7 @@ end
 
 ***
 
-### namespace:RegisterSlash(_command_[, _commandN,..._], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace:RegisterSlash(_command_[, ..., _commandN_], _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers chat slash `command`(s) with a `callback` function.
 
@@ -254,6 +254,12 @@ end)
 
 ***
 
+### namespace:startswith(_str_, _contents_) ![](https://img.shields.io/badge/function-blue)
+
+Checks if the first string starts with the 2nd string.
+
+***
+
 ### namespace:tsize(_tbl_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the number of entries in the table `tbl`.  
@@ -261,15 +267,27 @@ Works for associative tables as opposed to `#table`.
 
 ***
 
-### namespace:startswith(_str_, _contents_) ![](https://img.shields.io/badge/function-blue)
+### namespace:pack(_..._) ![](https://img.shields.io/badge/function-blue)
 
-Checks if the first string starts with the 2nd string.
+Packs variable arguments into a table, along with a field `n` which holds the number of arguments.
+
+Functionally equivalent to [table.pack](https://www.luadocs.com/docs/functions/table/pack) from Lua 5.2.
+
+***
+
+### namespace:unpack(_tbl_[, _first_][, _last_]) ![](https://img.shields.io/badge/function-blue)
+
+Unpacks an indexed table `tbl`.
+By default it will start at the first index unless `first` is provided, and the last index defined
+by addon:pack or `last if provided.
+
+Functionally equivalent to [table.unpack](https://www.luadocs.com/docs/functions/table/unpack) from Lua 5.2.
 
 ***
 
 ### namespace:T([_tbl_]) ![](https://img.shields.io/badge/function-blue)
 
-Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new empty table is used.
+Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new table is created.
 
 Included are all meta methods from the `table` library, as well as a few extra handy methods:
 
@@ -292,13 +310,7 @@ t + {'five', 'six'} --> {'one', 'two', 'three', 'five', 'six'}
 
 ***
 
-### namespace:sub(_string_, start[, stop])
-
-UTF-8 aware [`string.sub`](https://warcraft.wiki.gg/wiki/API_strsub).
-
-***
-
-### namespace:IsAddOnEnabled(addonName) ![](https://img.shields.io/badge/function-blue)
+### namespace:IsAddOnEnabled(_addonName_) ![](https://img.shields.io/badge/function-blue)
 
 Checks whether the addon exists, is loadable, and is enabled.
 
@@ -363,7 +375,7 @@ Returns the name for the NPC by the given `npcID`.
 
 ### namespace:GetItemLinkFromID(_itemID_) ![](https://img.shields.io/badge/function-blue)
 
-Generates an [item link](https://warcraft.wiki.gg/wiki/ItemLink) from an `itemID`.  
+Generates an [item link](https://warcraft.wiki.gg/wiki/ItemLink) from `itemID`.  
 This is a crude generation and won't have valid data for complex items.
 
 ***
@@ -380,14 +392,14 @@ Returns a position vector object of coordinates for the player in the given `map
 
 ***
 
-### namespace:CreateColor(r, g, b[, a]) ![](https://img.shields.io/badge/function-blue)
+### namespace:CreateColor(_r_, _g_, _b_[, _a_]) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for CreateColor that can handle >1-255 range as well.  
 Alpha (`a`) will always be in the 0-1 range.
 
 ***
 
-### namespace:CreateColor(hex) ![](https://img.shields.io/badge/function-blue)
+### namespace:CreateColor(_hex_) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`).
 
@@ -399,7 +411,7 @@ Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 ***
 
-### namespace:SafeSetTrue(_object, key_) ![](https://img.shields.io/badge/function-blue)
+### namespace:SafeSetTrue(_object_, _key_) ![](https://img.shields.io/badge/function-blue)
 
 Safely set `object`'s `key` to `true` without tainting it.
 
@@ -407,7 +419,7 @@ Note: This is incredibly hacky and might be fixed.
 
 ***
 
-### namespace:SafeSetNil(_object, key_) ![](https://img.shields.io/badge/function-blue)
+### namespace:SafeSetNil(_object_, _key_) ![](https://img.shields.io/badge/function-blue)
 
 Safely set `object`'s `key` to `nil` without tainting it.
 
@@ -415,13 +427,13 @@ Note: This is incredibly hacky and might be fixed.
 
 ***
 
-### namespace:GetEmptyBagSlot([includeReagentBag]) ![](https://img.shields.io/badge/function-blue)
+### namespace:GetEmptyBagSlot([_includeReagentBag_]) ![](https://img.shields.io/badge/function-blue)
 
 Returns the bagID and slotIndex of the first empty bag slot, if any.
 
 ***
 
-### namespace:Hide(_object_[, _child_,...]) ![](https://img.shields.io/badge/function-blue)
+### namespace:Hide(_object_[, _child_, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Forcefully hide an `object`, or its `child`.  
 It will recurse down to the last child if provided.
@@ -449,13 +461,13 @@ Wrapper for `namespace:Print(...)` and `string.format`.
 
 ### namespace:Dump(_object_[, _startKey_]) ![](https://img.shields.io/badge/function-blue)
 
-Wrapper for `DevTools_Dump`.
+Wrapper for [`DevTools_Dump`](https://www.townlong-yak.com/framexml/go/DevTools_Dump).
 
 ***
 
 ### namespace:DumpUI(_object_) ![](https://img.shields.io/badge/function-blue)
 
-Similar to `namespace:Dump(object)`; a wrapper for the graphical version.
+Similar to `namespace:Dump(object)`; a wrapper for the [graphical version](https://www.townlong-yak.com/framexml/go/DisplayTableInspectorWindow).
 
 ***
 
@@ -584,28 +596,34 @@ The `settings` object is identical to the one for [namespace:RegisterSetting()](
 
 ***
 
-### namespace:ArgCheck(arg, argIndex, types[, message][, ...]) ![](https://img.shields.io/badge/function-blue)
+### namespace:ArgCheck(_arg_, _argIndex_, _types_[, _message_][, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the argument `arg` at position `argIndex` is of `types`.  
 Types can be one or multiple types, separated by |.
 
+The `message` will be formatted with the variable arguments if provided.
+
 ***
 
-### namespace:ArgAssert(state, argIndex, message[, ...]) ![](https://img.shields.io/badge/function-blue)
+### namespace:ArgAssert(_state_, _argIndex_, _message_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 If state is false; throw an error for arg at index `argIndex` with a `message`.
 
+The `message` will be formatted with the variable arguments if provided.
+
 ***
 
-### namespace:Assert(state, message[, ...]) ![](https://img.shields.io/badge/function-blue)
+### namespace:Assert(_state_, _message_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 If state is false; throw an error with a `message`.
+
+The `message` will be formatted with the variable arguments if provided.
 
 ***
 
 ### namespace:CreateFrame(_..._) ![](https://img.shields.io/badge/function-blue)
 
-A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API_CreateFrame), mixed in with `namespace.eventMixin`.
+A wrapper for [`CreateFrame`](https://warcraft.wiki.gg/wiki/API:CreateFrame), mixed in with `namespace.eventMixin`.
 
 ***
 
@@ -619,11 +637,11 @@ Use this specifically to create clickable buttons.
 ### namespace:GetTooltip(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Creates and returns a tooltip specific for the addon.  
-The variable arguments are passed to [SetOwner](https://warcraft.wiki.gg/wiki/API_GameTooltip_SetOwner) if provided.
+The variable arguments are passed to [SetOwner](https://warcraft.wiki.gg/wiki/API:GameTooltip_SetOwner) if provided.
 
 ***
 
-### namespace:GetTooltipWithDefaultAnchor(_[owner]_) ![](https://img.shields.io/badge/function-blue)
+### namespace:GetTooltipWithDefaultAnchor([_owner_]) ![](https://img.shields.io/badge/function-blue)
 
 Calls GetTooltip and anchors it to the default anchor.  
 This is a safe alternate to GameTooltip_SetDefaultAnchor.
@@ -633,53 +651,3 @@ This is a safe alternate to GameTooltip_SetDefaultAnchor.
 ### namespace:HideTooltip() ![](https://img.shields.io/badge/function-blue)
 
 Hide the tooltip created above.
-
-***
-
-### namespace:CreateScrollList(_parent_) ![](https://img.shields.io/badge/function-blue)
-
-Creates and returns a scroll box with scroll bar and a data provider in a list representation.  
-It gets automatically sized to fill the space of the parent.
-
-It provides the following methods, and is initialized whenever data is provided, so do that last.
-
-* `list:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
-* `list:SetElementType(kind)` - sets the element type or template (required)
-* `list:SetElementHeight(height)` - sets the element height (required)
-* `list:SetElementSpacing(spacing)` - sets the spacing between elements (optional)
-* `list:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
-* `list:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
-    * the callback signature is `(element)`
-* `list:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
-    * the callback signature is `(element, data)`
-* `list:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
-* `list:AddData(...)`
-* `list:AddDataByKeys(table)`
-* `list:RemoveData(...)`
-* `list:ResetData()`
-
-***
-
-### namespace:CreateScrollGrid(_parent_) ![](https://img.shields.io/badge/function-blue)
-
-Creates and returns a scroll box with scroll bar and a data provider in a grid representation.  
-It gets automatically sized to fill the space of the parent.
-
-It provides the following methods, and is initialized whenever data is provided, so do that last.
-
-* `grid:SetInsets([top], [bottom], [left], [right])` - sets scroll box insets (all optional)
-* `grid:SetElementType(kind)` - sets the element type or template (required)
-* `grid:SetElementHeight(height)` - sets the element height (required)
-* `grid:SetElementWidth(width)` - sets the element width (required)
-* `grid:SetElementSize(width[, height])` - sets the element width and height, shorthand for the two above, height falls back to width if not provided
-* `grid:SetElementSpacing(horizontal[, vertical])` - sets the spacing between elements, vertical falls back to horizontal if not provided  (optional)
-* `grid:SetElementSortingMethod(callback)` - sets the sort method for element data (optional)
-* `grid:SetElementOnLoad(callback)` - sets the OnLoad method for each element (optional)
-    * the callback signature is `(element)`
-* `grid:SetElementOnUpdate(callback)` - sets the callback for element data updates (optional)
-    * the callback signature is `(element, data)`
-* `grid:SetElementOnScript(script, callback)` - sets the script handler for an element (optional)
-* `grid:AddData(...)`
-* `grid:AddDataByKeys(table)`
-* `grid:RemoveData(...)`
-* `grid:ResetData()`
