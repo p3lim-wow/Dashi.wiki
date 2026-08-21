@@ -289,12 +289,15 @@ Functionally equivalent to [table.unpack](https://www.luadocs.com/docs/functions
 
 Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new table is created.
 
-Included are all meta methods from the `table` library, as well as a few extra handy methods:
+Included are all meta methods from the [`table` library](https://warcraft.wiki.gg/wiki/Lua_functions#Table_library), as well as a few extra handy methods:
 
 - `tbl:size()` returns the number of entries in the table
 - `tbl:contains(value)` returns `true` if the table contains the given `value`, otherwise `false`
 - `tbl:merge(t)` merges (and returns) the table with the supplied table `t`
     - can also be used by using an addition arithmetic metamethod
+- `tbl:random()` returns a random value from the table
+- `tbl:copy(shallow)` creates and returns a copy of the table
+- `tbl:removeValue(value)` removes an entry from the table that matches the value
 
 It's also possible to add extra meta methods by supplying mixins through the variable argument.
 
@@ -365,6 +368,20 @@ print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no lo
 
 ***
 
+### namespace:Hide(_object_[, _child_, _..._]) ![](https://img.shields.io/badge/function-blue)
+
+Forcefully hide an `object`, or its `child`.  
+It will recurse down to the last child if provided.
+
+Usage:
+```lua
+namespace:Hide('ChatFrame2')
+namespace:Hide('MinimapCluster', 'InstanceDifficulty')
+namespace:Hide(someFrame, 'ResetButton')
+```
+
+***
+
 ### namespace:GetCreatureName(_creatureID_) ![](https://img.shields.io/badge/function-blue)
 
 Returns the name for the NPC by the given `npcID`.
@@ -430,20 +447,6 @@ Note: This is incredibly hacky and might be fixed.
 ### namespace:GetEmptyBagSlot([_includeReagentBag_]) ![](https://img.shields.io/badge/function-blue)
 
 Returns the bagID and slotIndex of the first empty bag slot, if any.
-
-***
-
-### namespace:Hide(_object_[, _child_, _..._]) ![](https://img.shields.io/badge/function-blue)
-
-Forcefully hide an `object`, or its `child`.  
-It will recurse down to the last child if provided.
-
-Usage:
-```lua
-namespace:Hide('ChatFrame2')
-namespace:Hide('MinimapCluster', 'InstanceDifficulty')
-namespace:Hide(someFrame, 'ResetButton')
-```
 
 ***
 
