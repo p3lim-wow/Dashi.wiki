@@ -654,3 +654,15 @@ This is a safe alternate to GameTooltip_SetDefaultAnchor.
 ### namespace:HideTooltip() ![](https://img.shields.io/badge/function-blue)
 
 Hide the tooltip created above.
+
+***
+
+### namespace:ShowShoppingTooltips() ![](https://img.shields.io/badge/function-blue)
+
+Show shopping tooltips attached to the tooltip created above, if possible.
+
+***
+
+### namespace:HideShoppingTooltips() ![](https://img.shields.io/badge/function-blue)
+
+Hide shopping tooltips attached to the tooltip created above.
