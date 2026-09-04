@@ -106,7 +106,7 @@ Triggers when `event` triggers if not in combat.
 
 ***
 
-### namespace:DeferUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+### namespace:DeferUnitEvent(_event_, _...unit_, _callback_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Defers a function `callback` (with optional arguments) until after combat ends and `event` has triggered for _unit_(s).
 Triggers when `event` triggers if not in combat.
@@ -159,20 +159,20 @@ If the callback returns truthy it will be unregistered.
 
 ***
 
-### namespace.eventMixin:RegisterUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:RegisterUnitEvent(_event_, _...unit_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) with the `callback` function.  
 If the callback returns truthy it will be unregistered for that unit.
 
 ***
 
-### namespace.eventMixin:UnregisterUnitEvent(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:UnregisterUnitEvent(_event_, _...unit_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Unregisters a [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `callback` function.
 
 ***
 
-### namespace.eventMixin:IsUnitEventRegistered(_event_, _unit_[, ..., _unitN_], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:IsUnitEventRegistered(_event_, _...unit_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame `event`](https://warcraft.wiki.gg/wiki/Events) is registered with the `callback` function.
 
@@ -241,7 +241,7 @@ end
 
 ***
 
-### namespace:RegisterSlash(_command_[, ..., _commandN_], _callback_) ![](https://img.shields.io/badge/function-blue)
+### namespace:RegisterSlash(_...command_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers chat slash `command`(s) with a `callback` function.
 
@@ -403,7 +403,7 @@ Alpha (`a`) will always be in the 0-1 range.
 
 ### namespace:CreateColor(_hex_) ![](https://img.shields.io/badge/function-blue)
 
-Wrapper for CreateColor that can handle hex colors (both `RRGGBB` and `AARRGGBB`).
+Wrapper for CreateColor that can handle hex colors (`RRGGBB` or `AARRGGBB`).
 
 ***
 
