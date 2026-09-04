@@ -254,19 +254,6 @@ end)
 
 ***
 
-### namespace:startswith(_str_, _contents_) ![](https://img.shields.io/badge/function-blue)
-
-Checks if the first string starts with the 2nd string.
-
-***
-
-### namespace:tsize(_tbl_) ![](https://img.shields.io/badge/function-blue)
-
-Returns the number of entries in the table `tbl`.  
-Works for associative tables as opposed to `#table`.
-
-***
-
 ### namespace:pack(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Packs variable arguments into a table, along with a field `n` which holds the number of arguments.
@@ -291,13 +278,11 @@ Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new ta
 
 Included are all meta methods from the [`table` library](https://warcraft.wiki.gg/wiki/Lua_functions#Table_library), as well as a few extra handy methods:
 
-- `tbl:size()` returns the number of entries in the table
 - `tbl:contains(value)` returns `true` if the table contains the given `value`, otherwise `false`
 - `tbl:merge(t)` merges (and returns) the table with the supplied table `t`
     - can also be used by using an addition arithmetic metamethod
 - `tbl:random()` returns a random value from the table
 - `tbl:copy(shallow)` creates and returns a copy of the table
-- `tbl:removeValue(value)` removes an entry from the table that matches the value
 
 It's also possible to add extra meta methods by supplying mixins through the variable argument.
 
