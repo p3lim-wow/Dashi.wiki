@@ -54,6 +54,12 @@ Checks if the current client is running an interface version equal to or newer t
 
 ***
 
+### namespace:IsForever() ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is forever.
+
+***
+
 ### namespace:RegisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
