@@ -48,15 +48,15 @@ Alias for the latest classic version method from the above.
 
 ***
 
-### namespace:HasVersion(_interfaceVersion_) ![](https://img.shields.io/badge/function-blue)
-
-Checks if the current client is running an interface version equal to or newer than the specified.
-
-***
-
 ### namespace:IsForever() ![](https://img.shields.io/badge/function-blue)
 
 Checks if the current client is forever.
+
+***
+
+### namespace:HasVersion(_interfaceVersion_) ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is running an interface version equal to or newer than the specified.
 
 ***
 
