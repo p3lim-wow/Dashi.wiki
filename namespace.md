@@ -60,6 +60,12 @@ Checks if the current client is running an interface version equal to or newer t
 
 ***
 
+### namespace:HasBuild(_buildVersion_) ![](https://img.shields.io/badge/function-blue)
+
+Checks if the current client is running a build version equal to or newer than the specified.
+
+***
+
 ### namespace:RegisterCallback(_event_, _callback_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a `callback` with an `event` in the [CallbackRegistry](https://warcraft.wiki.gg/wiki/EventRegistry#CallbackRegistry).
@@ -278,9 +284,10 @@ Functionally equivalent to [table.unpack](https://www.luadocs.com/docs/functions
 
 ***
 
-### namespace:T([_tbl_]) ![](https://img.shields.io/badge/function-blue)
+### namespace:T([_tbl_[, _index_]]) ![](https://img.shields.io/badge/function-blue)
 
-Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new table is created.
+Returns the table _`tbl`_ with meta methods. If _`tbl`_ is not provided a new table is created.  
+Optionally provide an extra fallback `index` function, which will be called like `__index`.
 
 Included are all meta methods from the [`table` library](https://warcraft.wiki.gg/wiki/Lua_functions#Table_library), as well as a few extra handy methods:
 
