@@ -154,7 +154,7 @@ Unregisters a [frame `event`](https://warcraft.wiki.gg/wiki/Events) from the `ca
 
 ### namespace.eventMixin:UnregisterAllEvents([_callback_]) ![](https://img.shields.io/badge/function-blue)
 
-Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events), or specifically from the `callback` function.
+Unregisters all [frame events](https://warcraft.wiki.gg/wiki/Events) and [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific events, or specifically from the `callback` function.
 
 ***
 
@@ -190,7 +190,7 @@ Checks if the [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific [frame 
 
 ***
 
-### namespace.eventMixin:TriggerEvent(_event_, _unit_[, _..._]) ![](https://img.shields.io/badge/function-blue)
+### namespace.eventMixin:TriggerUnitEvent(_event_, _unit_[, _..._]) ![](https://img.shields.io/badge/function-blue)
 
 Manually trigger the [`unit`](https://warcraft.wiki.gg/wiki/UnitToken)-specific `event` (with optional arguments) on all registered callbacks.  
 If the callback returns truthy it will be unregistered.
@@ -230,7 +230,7 @@ Shorthand for the [`PLAYER_LOGOUT`](https://warcraft.wiki.gg/wiki/PLAYER_LOGOUT)
 Usage:
 ```lua
 function namespace:OnLogout()
-    -- player has logged in!
+    -- player is logging out!
 end
 ```
 
@@ -581,7 +581,7 @@ Register a `callback` function with the option `key`.
 
 ***
 
-### namespace:TriggerOptionCallbacks(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
+### namespace:TriggerOptionCallback(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
 
 Trigger all registered option callbacks for the given `key`, supplying the `value`.
 
