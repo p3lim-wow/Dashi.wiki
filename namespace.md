@@ -291,21 +291,21 @@ Optionally provide an extra fallback `index` function, which will be called like
 
 Included are all meta methods from the [`table` library](https://warcraft.wiki.gg/wiki/Lua_functions#Table_library), as well as a few extra handy methods:
 
-- `tbl:merge(t)` merges (and returns) the table with the supplied table `t`
+- `tbl:merge(t)` merges the supplied table `t` into the table by key (recursively), then returns it
     - can also be used by using an addition arithmetic metamethod
 - `tbl:random()` returns a random value from the table
 - `tbl:copy(shallow)` creates and returns a copy of the table
-
-It's also possible to add extra meta methods by supplying mixins through the variable argument.
 
 Example usage:
 
 ```lua
 local t = namespace:T{'one', 'two'}
 t:insert('three')
-t:size() --> 3
-t:contains('four') --> false
-t + {'five', 'six'} --> {'one', 'two', 'three', 'five', 'six'}
+t:count() --> 3
+t:concat(', ') --> 'one, two, three'
+
+local n = namespace:T{one = 1, two = 2}
+n + {three = 3} --> {one = 1, two = 2, three = 3}
 ```
 
 ***
@@ -362,6 +362,17 @@ Usage:
 print(namespace.L['New string']) --> "Neue saite" on german clients, "New string" on all others
 print(namespace.L['Unknown']) --> "Unknown" on all clients since there are no localizations
 ```
+
+***
+
+### namespace:RegisterMapSettings(_savedvariable_, _settings_) ![](https://img.shields.io/badge/function-blue)
+
+Registers a set of `settings` to inject into the world map tracking menu.  
+The values will be stored by the `settings`' objects' `key` in `savedvariables`.
+
+The `settings` object is identical to the one for [namespace:RegisterSettings()](#namespaceregistersettingssavedvariables-settings-), except `parent` is ignored since menus can't indent elements.
+
+If used together with `namespace:RegisterSettings()`, the `savedvariable` must be the same.
 
 ***
 
@@ -429,7 +440,7 @@ Formats the given `timeInSeconds` to a readable, but abbreviated format.
 
 Safely set `object`'s `key` to `true` without tainting it.
 
-Note: This is incredibly hacky and might be fixed.
+Note: This abuses Blizzard's `TextureLoadingGroupMixin` and may break if they change it.
 
 ***
 
@@ -437,13 +448,43 @@ Note: This is incredibly hacky and might be fixed.
 
 Safely set `object`'s `key` to `nil` without tainting it.
 
-Note: This is incredibly hacky and might be fixed.
+Note: This abuses Blizzard's `TextureLoadingGroupMixin` and may break if they change it.
 
 ***
 
 ### namespace:GetEmptyBagSlot([_includeReagentBag_]) ![](https://img.shields.io/badge/function-blue)
 
 Returns the bagID and slotIndex of the first empty bag slot, if any.
+
+***
+
+### namespace:GetOption(_key_) ![](https://img.shields.io/badge/function-blue)
+
+Returns the value for the given option `key`.
+
+***
+
+### namespace:SetOption(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
+
+Sets a new `value` to the given options `key`.
+
+***
+
+### namespace:AreOptionsLoaded() ![](https://img.shields.io/badge/function-blue)
+
+Checks to see if the savedvariables has been loaded in the game.
+
+***
+
+### namespace:RegisterOptionCallback(_key_, _callback_) ![](https://img.shields.io/badge/function-blue)
+
+Register a `callback` function with the option `key`.
+
+***
+
+### namespace:TriggerOptionCallback(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
+
+Trigger all registered option callbacks for the given `key`, supplying the `value`.
 
 ***
 
@@ -528,7 +569,7 @@ namespace:RegisterSettings('MyAddOnDB', {
 ### namespace:RegisterSubSettings(_name_, _settings_) ![](https://img.shields.io/badge/function-blue)
 
 Registers a set of `settings` as a sub-category. `name` must be unique.  
-The savedvariables will be stored under the main savedvariables in a table entry named after `name`.
+The savedvariables will be stored in the main savedvariables alongside the root settings, so `key`s must be unique across all settings.
 
 The `settings` are identical to that of `namespace:RegisterSettings`.
 
@@ -554,45 +595,6 @@ Opens the settings panel for this addon.
 ### namespace:RegisterSettingsSlash(_..._) ![](https://img.shields.io/badge/function-blue)
 
 Wrapper for `namespace:RegisterSlash(...)`, except the callback is provided and will open the settings panel for this addon.
-
-***
-
-### namespace:GetOption(_key_) ![](https://img.shields.io/badge/function-blue)
-
-Returns the value for the given option `key`.
-
-***
-
-### namespace:SetOption(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
-
-Sets a new `value` to the given options `key`.
-
-***
-
-### namespace:AreOptionsLoaded() ![](https://img.shields.io/badge/function-blue)
-
-Checks to see if the savedvariables has been loaded in the game.
-
-***
-
-### namespace:RegisterOptionCallback(_key_, _callback_) ![](https://img.shields.io/badge/function-blue)
-
-Register a `callback` function with the option `key`.
-
-***
-
-### namespace:TriggerOptionCallback(_key_, _value_) ![](https://img.shields.io/badge/function-blue)
-
-Trigger all registered option callbacks for the given `key`, supplying the `value`.
-
-***
-
-### namespace:RegisterMapSettings(_savedvariable_, _settings_) ![](https://img.shields.io/badge/function-blue)
-
-Registers a set of `settings` to inject into the world map tracking menu.  
-The values will be stored by the `settings`' objects' `key` in `savedvariables`.
-
-The `settings` object is identical to the one for [namespace:RegisterSetting()](#namespaceregistersettingssavedvariables-settings-).
 
 ***
 
